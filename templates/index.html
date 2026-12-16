@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Automobile Service Center Intelligence — an automotive analytics dashboard for service operations, revenue, vehicles and customer insights.">
+  <title>AutoPulse | Service Center Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark"><span>AP</span><i></i></div>
+        <div><strong>AUTOPULSE</strong><small>SERVICE INTELLIGENCE</small></div>
+      </div>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span><span>Executive overview</span><b>01</b></button>
+        <button class="nav-item" data-view="operations"><span class="nav-icon tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3a7 7 0 0 1-8 9L5 20a2.1 2.1 0 0 1-3-3l8-8a7 7 0 0 1 9-8l-4 4 1 3 3 1z"/></svg></span><span>Service operations</span><b>02</b></button>
+        <button class="nav-item" data-view="financial"><span class="nav-icon">↗</span><span>Revenue & performance</span><b>03</b></button>
+        <button class="nav-item" data-view="vehicles"><span class="nav-icon">⌁</span><span>Vehicle & customer</span><b>04</b></button>
+        <button class="nav-item" data-view="payments"><span class="nav-icon">▤</span><span>Payment & expenses</span><b>05</b></button>
+        <button class="nav-item" data-view="explorer"><span class="nav-icon">▦</span><span>Data explorer</span><b>06</b></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="live-indicator"><span></span> DATA ENGINE ONLINE</div>
+        
+        <div class="sidebar-foot">AUTOPULSE ANALYTICS<br>PORTFOLIO EDITION · 2026</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div class="breadcrumb"><span>WORKSHOP /</span> <strong id="breadcrumbTitle">EXECUTIVE OVERVIEW</strong></div>
+        <div class="topbar-right">
+          <div class="status-pill"><span></span> WORKSHOP DATA CONNECTED</div>
+          <div class="avatar">AP</div>
+        </div>
+      </header>
+
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> AUTOMOTIVE BUSINESS INTELLIGENCE</div>
+          <h1>Service smarter.<br><em>Drive performance.</em></h1>
+          <p>A workshop analytics cockpit for monitoring workshop operations, financial performance, vehicle demand and customer experience.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-jump="overview">Explore dashboard <span>↗</span></button>
+            <button class="btn btn-ghost" id="heroUpload">Upload service data <span>＋</span></button>
+            <input type="file" id="datasetInput" accept=".csv,.xlsx,.xls" hidden>
+          </div>
+          <div class="workshop-tags"><span>01 / Diagnostics</span><span>02 / Maintenance</span><span>03 / Performance</span></div>
+        </div>
+        <div class="hero-visual">
+          <div class="garage-grid"></div><img class="garage-art" src="{{ url_for('static', filename='img/workshop.svg') }}" alt="Illustrated service bay with vehicle lift and mechanic tools">
+          <div class="garage-beam beam-a"></div><div class="garage-beam beam-b"></div>
+          <div class="garage-sign"><span>01</span> PERFORMANCE BAY <i>● LIVE</i></div>
+          <div class="car-stage">
+            <svg class="hero-car" viewBox="0 0 720 290" role="img" aria-label="Animated red sports car illustration">
+              <defs>
+                <linearGradient id="carPaint" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#ff8a68"/><stop offset=".42" stop-color="#ef482f"/><stop offset="1" stop-color="#7b1718"/></linearGradient>
+                <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8dd7e5"/><stop offset="1" stop-color="#172a3d"/></linearGradient>
+                <filter id="carGlow"><feGaussianBlur stdDeviation="9"/></filter>
+              </defs>
+              <ellipse cx="365" cy="247" rx="280" ry="18" fill="#ff573b" opacity=".25" filter="url(#carGlow)"/>
+              <g class="car-drive">
+                <path d="M93 190 L118 145 Q132 128 176 121 L258 68 Q286 48 341 48 L475 55 Q520 58 551 93 L610 130 Q640 137 653 164 L663 207 Q665 222 647 226 L77 226 Q55 224 61 202 Z" fill="url(#carPaint)" stroke="#ff9b7e" stroke-width="3"/>
+                <path d="M206 121 L278 76 Q297 65 338 65 L387 67 L385 121 Z" fill="url(#glass)" stroke="#a9dce8" stroke-width="3"/>
+                <path d="M399 68 L473 72 Q503 75 527 105 L547 124 L399 121 Z" fill="url(#glass)" stroke="#a9dce8" stroke-width="3"/>
+                <path d="M392 68 L392 124" stroke="#ffb19b" stroke-width="4"/>
+                <path d="M115 156 Q194 136 271 136 L533 136 Q591 139 635 164" fill="none" stroke="#ffb39f" stroke-width="3" opacity=".75"/>
+                <path d="M78 186 L137 178 L154 193 L91 202 Z" fill="#ffe8ce"/>
+                <path d="M598 164 L641 173 L646 190 L608 185 Z" fill="#ffcf8a"/>
+                <path d="M173 198 L571 198" stroke="#4c1018" stroke-width="5"/>
+                <path d="M276 148 L383 148" stroke="#ffc4b1" stroke-width="3" opacity=".7"/>
+                <path d="M433 151 L530 151" stroke="#ffc4b1" stroke-width="3" opacity=".7"/>
+                <circle cx="205" cy="218" r="48" fill="#11151a" stroke="#65717d" stroke-width="8"/>
+                <circle cx="205" cy="218" r="28" fill="#87939c" stroke="#d8e0e5" stroke-width="4"/>
+                <circle cx="205" cy="218" r="9" fill="#27313a"/>
+                <g class="wheel-spokes" stroke="#34404a" stroke-width="4"><path d="M205 192 V244 M179 218 H231 M187 200 L223 236 M223 200 L187 236"/></g>
+                <circle cx="543" cy="218" r="48" fill="#11151a" stroke="#65717d" stroke-width="8"/>
+                <circle cx="543" cy="218" r="28" fill="#87939c" stroke="#d8e0e5" stroke-width="4"/>
+                <circle cx="543" cy="218" r="9" fill="#27313a"/>
+                <g class="wheel-spokes" stroke="#34404a" stroke-width="4"><path d="M543 192 V244 M517 218 H569 M525 200 L561 236 M561 200 L525 236"/></g>
+                <path d="M104 222 L652 222" stroke="#f2f5f7" stroke-width="2" opacity=".5"/>
+              </g>
+            </svg>
+            <div class="road-line"></div>
+            <div class="road-glow"></div>
+          </div>
+          
+        </div>
+        <div class="hero-bottomline"><span>01 / SERVICE CENTER INTELLIGENCE</span><span>SERVICE BAY / 01 <i>↗</i></span></div>
+      </section>
+
+      <div class="workshop-strip"><article><svg viewBox="0 0 64 64"><path d="M53 5a17 17 0 0 1-19 23L13 51a6 6 0 0 1-9-8l23-23A17 17 0 0 1 49 2l-9 9 3 8 8 2z"/><circle cx="9" cy="47" r="2" fill="#14191e"/></svg><div><strong>Service bay</strong><small>Job status &amp; workshop demand</small></div></article><article><svg viewBox="0 0 64 64"><path d="M12 4h9v24h-9zM9 26h15v31H9zM43 6l6 6-17 17-6-6zM29 30l7-7 23 23-7 7z"/><path d="M38 11l8-8 9 9-8 8z"/></svg><div><strong>Maintenance</strong><small>Repair &amp; general service mix</small></div></article><article><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="9"/><circle cx="32" cy="32" r="8"/><path d="M32 8v16M32 40v16M8 32h16M40 32h16" stroke="currentColor" stroke-width="5"/></svg><div><strong>Performance</strong><small>Vehicle insights &amp; financial metrics</small></div></article></div><section class="filter-bar">
+        <div class="filter-heading"><span class="filter-icon">⌕</span><div><strong>REPORT FILTERS</strong><small>Refine the active dataset</small></div></div>
+        <label>VEHICLE TYPE<select id="filterVehicle"><option value="">All vehicle types</option></select></label>
+        <label>SERVICE TYPE<select id="filterService"><option value="">All service types</option></select></label>
+        <label>STATUS<select id="filterStatus"><option value="">All statuses</option></select></label>
+        <label>PAYMENT<select id="filterPayment"><option value="">All payment modes</option></select></label>
+        <button class="filter-reset" id="resetFilters">RESET ↺</button>
+      </section>
+
+      <section class="view-section active" id="view-overview">
+        <div class="section-heading"><div><div class="eyebrow">01 / MANAGEMENT SNAPSHOT</div><h2>Executive overview</h2><p>One connected view of workshop activity and financial performance.</p></div><div class="section-meta"><span class="live-dot"></span> LIVE DATA <small id="recordMeta">19,669 RECORDS</small></div></div>
+        <div class="kpi-grid">
+          <article class="kpi-card"><div class="kpi-top"><span>TOTAL SERVICE JOBS</span><i>01</i></div><div class="kpi-value" id="kpiRecords">—</div><div class="kpi-foot"><span class="kpi-icon">▦</span><span>Unique service records</span><b class="accent-text">JOBS</b></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>RECORDED SERVICE VALUE</span><i>02</i></div><div class="kpi-value" id="kpiRevenue">—</div><div class="kpi-foot"><span class="kpi-icon">₹</span><span>All recorded job statuses</span><b class="accent-text">VALUE</b></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>ESTIMATED EXPENSES</span><i>03</i></div><div class="kpi-value" id="kpiExpenses">—</div><div class="kpi-foot"><span class="kpi-icon">↘</span><span>Simulated cost estimates</span><b class="warning-text">EST.</b></div></article>
+          <article class="kpi-card highlight"><div class="kpi-top"><span>ESTIMATED NET PROFIT</span><i>04</i></div><div class="kpi-value" id="kpiProfit">—</div><div class="kpi-foot"><span class="kpi-icon">↗</span><span>Revenue less estimated cost</span><b class="success-text">EST.</b></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>ESTIMATED PROFIT MARGIN</span><i>05</i></div><div class="kpi-value" id="kpiMargin">—</div><div class="kpi-foot"><span class="kpi-icon">％</span><span>Aggregate profit / value</span><b class="accent-text">MARGIN</b></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>AVERAGE CUSTOMER RATING</span><i>06</i></div><div class="kpi-value" id="kpiRating">—</div><div class="kpi-foot"><span class="kpi-icon">★</span><span id="ratingCount">Completed jobs rated</span><b class="warning-text">/ 5</b></div></article>
+        </div>
+        <div class="chart-grid two-col">
+          <article class="chart-card wide"><div class="chart-head"><div><span class="chart-index">A / TREND</span><h3>Recorded service value over time</h3><p>Monthly sum · Line chart</p></div><span class="chart-unit">INR</span></div><div class="chart-wrap"><canvas id="revenueTrend"></canvas></div></article>
+          <article class="chart-card"><div class="chart-head"><div><span class="chart-index">B / SERVICE MIX</span><h3>Service type distribution</h3><p>Record count · Doughnut chart</p></div></div><div class="chart-wrap chart-wrap-donut"><canvas id="serviceMix"></canvas></div></article>
+          <article class="chart-card"><div class="chart-head"><div><span class="chart-index">C / OPERATIONS</span><h3>Service status breakdown</h3><p>Record count · Bar chart</p></div></div><div class="chart-wrap"><canvas id="serviceStatus"></canvas></div></article>
+          <article class="chart-card"><div class="chart-head"><div><span class="chart-index">D / DEMAND</span><h3>Service volume by vehicle type</h3><p>Record count · Horizontal bar chart</p></div></div><div class="chart-wrap"><canvas id="vehicleTypes"></canvas></div></article>
+        </div>
+      </section>
+
+      <section class="view-section" id="view-operations">
+        <div class="section-heading"><div><div class="eyebrow">02 / WORKSHOP CONTROL</div><h2>Service operations</h2><p>Understand service workload, completion and operational mix.</p></div><div class="section-meta">OPERATIONS <small>STATUS MONITOR</small></div></div>
+        <div class="mini-stat-row">
+          <div><small>COMPLETED</small><strong id="opCompleted">—</strong></div><div><small>PENDING</small><strong id="opPending">—</strong></div><div><small>IN PROGRESS</small><strong id="opProgress">—</strong></div><div><small>CANCELLED</small><strong id="opCancelled">—</strong></div>
+        </div>
+        <div class="chart-grid two-col">
+          <article class="chart-card"><div class="chart-head"><div><span class="chart-index">A / STATUS</span><h3>Service status distribution</h3><p>Count by status · Doughnut chart</p></div></div><div class="chart-wrap"><canvas id="opsStatus"></canvas></div></article>
+          <article class="chart-card"><div class="chart-head"><div><span class="chart-index">B / LOCATION</span><h3>Jobs by service-center location</h3><p>Record count · Bar chart</p></div></div><div class="chart-wrap"><canvas id="locationJobs"></canvas></div></article>
+          <article class="chart-card"><div class="chart-head"><div><span class="chart-index">C / MIX</span><h3>General vs repair service</h3><p>Record count · Polar area chart</p></div></div><div class="chart-wrap"><canvas id="opsMix"></canvas></div></article>
+          <article class="chart-card"><div class="chart-head"><div><span class="chart-index">D / DURATION</span><h3>Average estimated service duration</h3><p>Hours by service type · Bar chart</p></div></div><div class="chart-wrap"><canvas id="durationChart"></canvas></div></article>
+        </div>
+      </section>
+
+      <section class="view-section" id="view-financial">
+        <div class="section-heading"><div><div class="eyebrow">03 / FINANCIAL PERFORMANCE</div><h2>Revenue & performance</h2><p>Explore recorded service value, estimated costs and profitability.</p></div><div class="section-meta">FINANCE <small>ESTIMATED MODEL</small></div></div>
+        <div class="finance-banner"><div><small>ESTIMATED NET PROFIT</small><strong id="financeProfit">—</strong><span>Derived from recorded value less simulated expenses</span></div><div class="finance-margin"><small>AGGREGATE MARGIN</small><strong id="financeMargin">—</strong></div><div class="finance-note">Illustrative financial estimates · not audited accounting results</div></div>
+        <div class="chart-grid two-col">
+          <article class="chart-card wide"><div class="chart-head"><div><span class="chart-index">A / VALUE TREND</span><h3>Monthly service value</h3><p>Monthly total · Line chart</p></div></div><div class="chart-wrap"><canvas id="financeTrend"></canvas></div></article>
+          <article class="chart-card"><div class="chart-head"><div><span class="chart-index">B / COST STRUCTURE</span><h3>Estimated expense composition</h3><p>Expense total · Doughnut chart</p></div></div><div class="chart-wrap"><canvas id="expenseMix"></canvas></div></article>
+          <article class="chart-card"><div class="chart-head"><div><span class="chart-index">C / PAYMENT VALUE</span><h3>Recorded value by payment mode</h3><p>INR total · Bar chart</p></div></div><div class="chart-wrap"><canvas id="paymentRevenue"></canvas></div></article>
+        </div>
+      </section>
+
+      <section class="view-section" id="view-vehicles">
+        <div class="section-heading"><div><div class="eyebrow">04 / CUSTOMER & VEHICLE</div><h2>Vehicle & customer insights</h2><p>Explore the vehicle brands driving demand and the synthetic rating distribution.</p></div><div class="section-meta">CUSTOMER <small>EXPERIENCE</small></div></div>
+        <div class="mini-stat-row"><div><small>AVERAGE RATING</small><strong id="vehicleRating">—</strong></div><div><small>RATED RECORDS</small><strong id="ratedRecords">—</strong></div><div><small>VEHICLE TYPES</small><strong id="vehicleTypeCount">—</strong></div><div><small>BRANDS</small><strong id="brandCount">—</strong></div></div>
+        <div class="chart-grid two-col">
+          <article class="chart-card"><div class="chart-head"><div><span class="chart-index">A / BRAND DEMAND</span><h3>Top vehicle brands by service count</h3><p>Top 10 · Horizontal bar chart</p></div></div><div class="chart-wrap"><canvas id="topBrands"></canvas></div></article>
+          <article class="chart-card"><div class="chart-head"><div><span class="chart-index">B / CUSTOMER FEEDBACK</span><h3>Customer rating distribution</h3><p>Rated completed services · Bar chart</p></div></div><div class="chart-wrap"><canvas id="ratingDistribution"></canvas></div></article>
+        </div>
+        <div class="disclosure-note"><b>DATA NOTE</b> Customer ratings and estimated service duration are synthetic portfolio fields. Ratings are populated for completed services only.</div>
+      </section>
+
+      <section class="view-section" id="view-payments">
+        <div class="section-heading"><div><div class="eyebrow">05 / PAYMENT & COST CONTROL</div><h2>Payment & expense analysis</h2><p>Compare recorded service value by payment mode and simulated expense components.</p></div><div class="section-meta">PAYMENTS <small>COST MIX</small></div></div>
+        <div class="chart-grid two-col">
+          <article class="chart-card"><div class="chart-head"><div><span class="chart-index">A / PAYMENT CHANNELS</span><h3>Recorded value by payment mode</h3><p>INR total · Doughnut chart</p></div></div><div class="chart-wrap"><canvas id="payMode"></canvas></div></article>
+          <article class="chart-card"><div class="chart-head"><div><span class="chart-index">B / EXPENSE BREAKDOWN</span><h3>Estimated expense components</h3><p>INR total · Doughnut chart</p></div></div><div class="chart-wrap"><canvas id="payExpenses"></canvas></div></article>
+        </div>
+        <div class="disclosure-note"><b>FINANCIAL DISCLOSURE</b> Total Revenue represents the recorded service value across all job statuses. Expense and profit fields are simulated estimates for educational analysis, not verified cash receipts or audited accounts.</div>
+      </section>
+
+      <section class="view-section" id="view-explorer">
+        <div class="section-heading"><div><div class="eyebrow">06 / DATA MANAGEMENT</div><h2>Service data explorer</h2><p>Search, inspect and export the active cleaned service dataset.</p></div><div class="section-meta">DATA ENGINE <small id="explorerRows">— ROWS</small></div></div>
+        <div class="explorer-toolbar"><div class="search-box"><span>⌕</span><input id="tableSearch" type="search" placeholder="Search service ID, brand, location..."></div><button class="btn btn-outline" id="downloadData">↓ Export filtered CSV</button></div>
+        <div class="table-shell"><div class="table-scroll"><table><thead id="tableHead"></thead><tbody id="tableBody"><tr><td>Loading records...</td></tr></tbody></table></div><div class="table-footer"><span id="tableInfo">Loading...</span><div><button id="prevPage" class="page-btn">←</button><span id="pageInfo">1 / 1</span><button id="nextPage" class="page-btn">→</button></div></div></div>
+        <div class="upload-panel"><div><span class="upload-symbol">⇧</span><div><strong>Load another cleaned service dataset</strong><p>Use only non-sensitive practice data (22 columns, up to 50,000 rows). Names and registrations are redacted; uploads are temporarily held on the server.</p></div></div><button class="btn btn-primary" id="explorerUpload">Choose dataset</button></div>
+      </section>
+
+      <footer class="site-footer"><div><strong>AUTOPULSE</strong><span>Automobile Service Center Analytics</span></div><div class="footer-tech">SERVICE OPERATIONS <i>•</i> WORKSHOP PERFORMANCE</div><small>Portfolio analytics demonstration · Synthetic enrichment disclosed</small></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
