@@ -4,7 +4,7 @@
 
 ![Power BI](https://img.shields.io/badge/Power%20BI-Business%20Intelligence-F2C811?logo=powerbi&logoColor=black) ![Power Query](https://img.shields.io/badge/Power%20Query-Data%20Preparation-217346) ![DAX](https://img.shields.io/badge/DAX-Analytics-E97627) ![Python](https://img.shields.io/badge/Python-Backend-3776AB?logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-Web%20App-333333?logo=flask) ![Render](https://img.shields.io/badge/Render-Deployed-46E3B7)
 
-### 🚀 [VIEW LIVE DASHBOARD](https://automobile-service-center-analytics.onrender.com)
+### 🚀 [VIEW LIVE DASHBOARD](http://127.0.0.1:5000)
 
 An end-to-end **Power BI data analytics project** exploring automobile service demand, workshop operations, financial performance, customer satisfaction and payment patterns. The project extends a five-page Power BI report into AutoPulse, an interactive, full-stack automotive analytics website with animated workshop illustrations, dynamic filters and a searchable data explorer.
 
